@@ -6,10 +6,81 @@
     <title>MayaRoute</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/api.js" defer></script>
+    <script src="js/trips.js" defer></script>
 </head>
 <body>
     <main>
         <h1>MayaRoute</h1>
+        <div class="trip-forms">
+            <form id="schedule" aria-labelledby="schedule-title">
+                <h2 id="schedule-title">Schedule a trip</h2>
+
+                <label for="schedule-idRoute">Route ID</label>
+                <input id="schedule-idRoute" name="idRoute" type="number" min="1" required>
+                
+                <label for="schedule-departureTime">Departure</label>
+                <input id="schedule-departureTime" name="departureTime" type="datetime-local" required>
+                
+                <label for="schedule-service">Service</label>
+                <select id="schedule-service" name="service">
+                    <option value="economy">Economy</option>
+                    <option value="firstClass">First class</option>
+                    <option value="executive">Executive</option>
+                </select>
+
+                <button type="submit">Schedule trip</button>
+                <output aria-live="polite"></output>
+            </form>
+            <form id="driver" aria-labelledby="driver-title">
+                <h2 id="driver-title">Assign a driver</h2>
+                
+                <label for="driver-idTrip">Trip ID</label>
+                <input id="driver-idTrip" name="idTrip" type="number" min="1" required>
+                
+                <label for="driver-idDriver">Driver ID</label>
+                <input id="driver-idDriver" name="idDriver" type="number" min="1" required>
+                
+                <label for="driver-role">Role</label>   
+                <select id="driver-role" name="role">
+                    <option value="primary">Primary</option>
+                    <option value="relief">Relief</option>
+                </select>
+
+                <button type="submit">Assign driver</button>
+                <output aria-live="polite"></output>
+            </form>
+            <form id="platform" aria-labelledby="platform-title">
+                <h2 id="platform-title">Reserve a platform</h2>
+                
+                <label for="platform-idTrip">Trip ID</label>
+                <input id="platform-idTrip" name="idTrip" type="number" min="1" required>
+                
+                <label for="platform-idTripStop">Trip stop ID</label>
+                <input id="platform-idTripStop" name="idTripStop" type="number" min="1" required>
+                
+                <label for="platform-idPlatform">Platform ID</label>
+                <input id="platform-idPlatform" name="idPlatform" type="number" min="1" required>
+                
+                <label for="platform-scheduledStart">Start time</label>
+                <input id="platform-scheduledStart" name="scheduledStart" type="datetime-local" required>
+                
+                <label for="platform-scheduledEnd">End time</label>
+                <input id="platform-scheduledEnd" name="scheduledEnd" type="datetime-local" required>
+                
+                <button type="submit">Reserve platform</button>
+                <output aria-live="polite"></output>
+            </form>
+
+            <form id="cancel" aria-labelledby="cancel-title">
+                <h2 id="cancel-title">Cancel a trip</h2>
+                
+                <label for="cancel-idTrip">Trip ID</label>
+                <input id="cancel-idTrip" name="idTrip" type="number" min="1" required>
+                
+                <button type="submit">Cancel trip</button>
+                <output aria-live="polite"></output>
+            </form>
+        </div>
     </main>
 </body>
 </html>

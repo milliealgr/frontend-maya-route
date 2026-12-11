@@ -1,12 +1,84 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    color: #243731;
-    background-color: #fafaf7;
+    color: #29324A;
+    background-color: #F7F8FD;
 }
 
 main {
     max-width: 960px;
     margin: 0 auto;
     padding: 2rem 5%;
+}
+
+.trip-forms {
+    display: grid;
+    gap: 1rem;
+}
+
+.trip-forms form {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid #A6AEED;
+    border-radius: 0.5rem;
+    background: #E3E6F5;
+}
+
+h2 {
+    margin: 0 0 0.5rem;
+}
+
+input, select, button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.6rem;
+    font: inherit;
+}
+
+input, select {
+    color: #29324A;
+    background: #F7F8FD;
+    border: 1px solid #626F9F;
+}
+
+button {
+    margin-top: 0.5rem;
+    background: #29324A;
+    color: #F7F8FD;
+    border: 0;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    background: #626F9F;
+}
+
+:focus-visible {
+    outline: 3px solid #626F9F;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+output {
+    white-space: pre-line;
+}
+
+.error {
+    color: #29324A;
+    border-left: 4px solid #626F9F;
+    padding-left: 0.5rem;
+    font-weight: bold;
+}
+
+@media (min-width: 720px) {
+    .trip-forms {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
