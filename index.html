@@ -8,6 +8,7 @@
     <script src="js/api.js" defer></script>
     <script src="js/trips.js" defer></script>
     <script src="js/tickets.js" defer></script>
+    <script src="js/luggage.js" defer></script>
 </head>
 <body>
     <main>
@@ -133,6 +134,44 @@
                 <input id="change-idDestinationStop" name="idDestinationStop" type="number" min="1">
 
                 <button type="submit">Update ticket</button>
+                <output aria-live="polite"></output>
+            </form>
+
+            <form id="check-in" aria-labelledby="check-in-title">
+                <h2 id="check-in-title">Check in luggage</h2>
+
+                <label for="check-in-idTicket">Ticket ID</label>
+                <input id="check-in-idTicket" name="idTicket" type="number" min="1" required>
+
+                <label for="check-in-description">Description</label>
+                <input id="check-in-description" name="description" maxlength="255" required>
+
+                <label for="check-in-weight">Weight (kg)</label>
+                <input id="check-in-weight" name="weight" type="number" min="0.01" max="99999999.99" step="0.01" required>
+
+                <button type="submit">Check in luggage</button>
+                <output aria-live="polite"></output>
+            </form>
+
+            <form id="luggage-status" aria-labelledby="luggage-status-title">
+                <h2 id="luggage-status-title">Update luggage status</h2>
+
+                <label for="luggage-id">Luggage ID</label>
+                <input id="luggage-id" name="idLuggage" type="number" min="1" required>
+
+                <label for="luggage-next-status">New status</label>
+                <select id="luggage-next-status" name="status">
+                    <option value="inTransit">In transit</option>
+                    <option value="unloaded">Unloaded</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="returnPending">Return pending</option>
+                    <option value="checkedIn">Checked in</option>
+                </select>
+
+                <label for="luggage-presented-id">ID presented at pickup</label>
+                <input id="luggage-presented-id" name="presentedId" type="number" min="1" disabled>
+
+                <button type="submit">Update status</button>
                 <output aria-live="polite"></output>
             </form>
         </div>

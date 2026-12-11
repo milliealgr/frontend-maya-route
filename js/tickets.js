@@ -13,6 +13,7 @@ handleForm("sale", async (fields) => {
     changeForm.reset();
     changeForm.querySelector("output").textContent = "";
     changeForm.elements.idTicket.value = ticket.id;
+    document.getElementById("check-in-idTicket").value = ticket.id;
     return `Ticket ${ticket.id} sold to ${ticket.passenger}. Seat ${ticket.seatNumber}, stops ${ticket.idOriginStop} to ${ticket.idDestinationStop}.`;
 });
 
