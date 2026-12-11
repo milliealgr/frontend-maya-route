@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/api.js" defer></script>
     <script src="js/trips.js" defer></script>
+    <script src="js/tickets.js" defer></script>
 </head>
 <body>
     <main>
@@ -78,6 +79,60 @@
                 <input id="cancel-idTrip" name="idTrip" type="number" min="1" required>
                 
                 <button type="submit">Cancel trip</button>
+                <output aria-live="polite"></output>
+            </form>
+
+            <form id="sale" aria-labelledby="sale-title">
+                <h2 id="sale-title">Sell a ticket</h2>
+
+                <label for="sale-idTrip">Trip ID</label>
+                <input id="sale-idTrip" name="idTrip" type="number" min="1" required>
+
+                <label for="sale-idOriginStop">Origin trip stop ID</label>
+                <input id="sale-idOriginStop" name="idOriginStop" type="number" min="1" required>
+
+                <label for="sale-idDestinationStop">Destination trip stop ID</label>
+                <input id="sale-idDestinationStop" name="idDestinationStop" type="number" min="1" required>
+
+                <label for="sale-passenger">Passenger name</label>
+                <input id="sale-passenger" name="passenger" type="text" maxlength="255" required>
+
+                <label for="sale-seatNumber">Seat number</label>
+                <input id="sale-seatNumber" name="seatNumber" type="number" min="1" required>
+
+                <label for="sale-discount">Discount</label>
+                <select id="sale-discount" name="discount">
+                    <option value="none">None</option>
+                    <option value="student">Student</option>
+                    <option value="inapam">INAPAM</option>
+                    <option value="minor">Minor</option>
+                    <option value="roundTrip">Round trip</option>
+                </select>
+
+                <label for="sale-finalPrice">Final price after discount</label>
+                <input id="sale-finalPrice" name="finalPrice" type="number" min="0" max="99999999.99" step="0.01" required>
+
+                <button type="submit">Sell ticket</button>
+                <output aria-live="polite"></output>
+            </form>
+
+            <form id="change" aria-labelledby="change-title">
+                <h2 id="change-title">Change a seat or segment</h2>
+                <p>Enter only the fields you want to change.</p>
+
+                <label for="change-idTicket">Ticket ID</label>
+                <input id="change-idTicket" name="idTicket" type="number" min="1" required>
+
+                <label for="change-seatNumber">New seat number</label>
+                <input id="change-seatNumber" name="seatNumber" type="number" min="1">
+
+                <label for="change-idOriginStop">New origin trip stop ID</label>
+                <input id="change-idOriginStop" name="idOriginStop" type="number" min="1">
+
+                <label for="change-idDestinationStop">New destination trip stop ID</label>
+                <input id="change-idDestinationStop" name="idDestinationStop" type="number" min="1">
+
+                <button type="submit">Update ticket</button>
                 <output aria-live="polite"></output>
             </form>
         </div>
