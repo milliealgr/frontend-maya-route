@@ -1,8 +1,12 @@
+:root {
+    color-scheme: dark;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    color: #29324A;
-    background-color: #F7F8FD;
+    color: #e0f8c7;
+    background-color: #202734;
 }
 
 main {
@@ -21,9 +25,8 @@ main {
     align-content: start;
     gap: 0.5rem;
     padding: 1.25rem;
-    border: 1px solid #A6AEED;
-    border-radius: 0.5rem;
-    background: #E3E6F5;
+    border: 1px solid #36415a;
+    background: #36415a;
 }
 
 h2 {
@@ -39,25 +42,25 @@ input, select, button {
 }
 
 input, select {
-    color: #29324A;
-    background: #F7F8FD;
-    border: 1px solid #626F9F;
+    color: #e0f8c7;
+    background: #202734;
+    border: 1px solid #b7d894;
 }
 
 button {
     margin-top: 0.5rem;
-    background: #29324A;
-    color: #F7F8FD;
+    background: #b7d894;
+    color: #202734;
     border: 0;
     cursor: pointer;
 }
 
 button:hover:enabled {
-    background: #626F9F;
+    background: #e0f8c7;
 }
 
 :focus-visible {
-    outline: 3px solid #626F9F;
+    outline: 3px solid #E0F8C7;
     outline-offset: 2px;
 }
 
@@ -71,8 +74,8 @@ output {
 }
 
 .error {
-    color: #29324A;
-    border-left: 4px solid #626F9F;
+    color: #b7d894;
+    border-left: 4px solid #b7d894;
     padding-left: 0.5rem;
     font-weight: bold;
 }
